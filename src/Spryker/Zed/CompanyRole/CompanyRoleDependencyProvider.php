@@ -56,6 +56,8 @@ class CompanyRoleDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\CompanyRoleExtension\Dependency\Plugin\CompanyRolePostSavePluginInterface>
      */
     protected function getCompanyRolePostSavePlugins(): array
