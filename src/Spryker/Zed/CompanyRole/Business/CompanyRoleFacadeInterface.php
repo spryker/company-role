@@ -350,4 +350,16 @@ interface CompanyRoleFacadeInterface
      * @return \Generated\Shared\Transfer\CompanyRoleResponseTransfer
      */
     public function updateCompanyRole(CompanyRoleTransfer $companyRoleTransfer): CompanyRoleResponseTransfer;
+
+    /**
+     * Specification:
+     * - Returns the company roles that are created for every new company, as configured in `CompanyRoleConfig::getPredefinedCompanyRoles()`.
+     * - Each role carries its name, whether it is the default role, and the keys of its permissions.
+     * - Does not read or write the database.
+     *
+     * @api
+     *
+     * @return array<\Generated\Shared\Transfer\CompanyRoleTransfer>
+     */
+    public function getPredefinedCompanyRoles(): array;
 }

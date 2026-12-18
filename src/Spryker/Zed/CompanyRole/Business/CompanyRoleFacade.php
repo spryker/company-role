@@ -361,4 +361,18 @@ class CompanyRoleFacade extends AbstractFacade implements CompanyRoleFacadeInter
             ->createCompanyRole()
             ->updateCompanyRole($companyRoleTransfer);
     }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @api
+     *
+     * @return array<\Generated\Shared\Transfer\CompanyRoleTransfer>
+     */
+    public function getPredefinedCompanyRoles(): array
+    {
+        return $this->getFactory()
+            ->createPredefinedCompanyRoleReader()
+            ->getPredefinedCompanyRoles();
+    }
 }

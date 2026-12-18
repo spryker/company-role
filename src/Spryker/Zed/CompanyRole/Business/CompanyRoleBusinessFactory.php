@@ -17,6 +17,8 @@ use Spryker\Zed\CompanyRole\Business\Model\CompanyRolePermissionWriter;
 use Spryker\Zed\CompanyRole\Business\Model\CompanyRolePermissionWriterInterface;
 use Spryker\Zed\CompanyRole\Business\Reader\CompanyRoleReader;
 use Spryker\Zed\CompanyRole\Business\Reader\CompanyRoleReaderInterface;
+use Spryker\Zed\CompanyRole\Business\Reader\PredefinedCompanyRoleReader;
+use Spryker\Zed\CompanyRole\Business\Reader\PredefinedCompanyRoleReaderInterface;
 use Spryker\Zed\CompanyRole\Business\Validator\CompanyRoleValidator;
 use Spryker\Zed\CompanyRole\Business\Validator\CompanyRoleValidatorInterface;
 use Spryker\Zed\CompanyRole\CompanyRoleDependencyProvider;
@@ -46,6 +48,11 @@ class CompanyRoleBusinessFactory extends AbstractBusinessFactory
     public function createCompanyRoleReader(): CompanyRoleReaderInterface
     {
         return new CompanyRoleReader($this->getRepository());
+    }
+
+    public function createPredefinedCompanyRoleReader(): PredefinedCompanyRoleReaderInterface
+    {
+        return new PredefinedCompanyRoleReader($this->getConfig());
     }
 
     public function createCompanyRoleValidator(): CompanyRoleValidatorInterface
